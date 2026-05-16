@@ -1,0 +1,29 @@
+{% extends 'Tasks/base.html' %} {% block content %}
+<div class="row justify-content-center mt-5">
+  <div class="col-md-5">
+    <div class="card shadow">
+      <div class="card-header bg-primary text-white text-center">
+        <h4>Create Account</h4>
+      </div>
+
+      <div class="card-body p4">
+        <form method="POST">
+          {% csrf_token %} {% for field in form %}
+          <div>
+            <label class="form-label">{{field.label}}</label>
+
+            {{field}} {% if field.help_text %}
+            <div class="form-text text-muted">{{field.help_text}}</div>
+            {% endif %}
+          </div>
+          {% endfor %}
+
+          <button type="submit" class="btn btn-primary w-100">
+            Create Account
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content%}
